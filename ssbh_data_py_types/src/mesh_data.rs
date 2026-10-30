@@ -13,7 +13,7 @@ pub mod mesh_data {
     use map_py::{MapPy, TypedList};
     use numpy::{PyArray1, PyArray2};
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::mesh_data::MeshData)]
     #[pyrepr("ssbh_data_py.mesh_data")]
@@ -61,7 +61,7 @@ pub mod mesh_data {
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::mesh_data::MeshObjectData)]
     #[pyrepr("ssbh_data_py.mesh_data")]
@@ -119,7 +119,7 @@ pub mod mesh_data {
         pub bone_influences: TypedList<BoneInfluence>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::mesh_data::BoneInfluence)]
     #[pyrepr("ssbh_data_py.mesh_data")]
@@ -128,7 +128,7 @@ pub mod mesh_data {
         pub vertex_weights: TypedList<VertexWeight>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::mesh_data::VertexWeight)]
     #[pyrepr("ssbh_data_py.mesh_data")]
@@ -138,7 +138,7 @@ pub mod mesh_data {
         pub vertex_weight: f32,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::mesh_data::AttributeData)]
     #[pyrepr("ssbh_data_py.mesh_data")]
@@ -227,7 +227,7 @@ pub fn map_from_vector_data(value: VectorDataRs, py: Python) -> PyResult<Py<PyAr
 }
 
 pub fn map_into_vector_data(value: Py<PyArray2<f32>>, py: Python) -> PyResult<VectorDataRs> {
-    let array = value.as_any().downcast_bound::<PyArray2<f32>>(py)?;
+    let array = value.as_any().cast_bound::<PyArray2<f32>>(py)?;
     match array.readonly().shape()[1] {
         2 => value.map_py(py).map(VectorDataRs::Vector2),
         3 => value.map_py(py).map(VectorDataRs::Vector3),

@@ -11,7 +11,7 @@ pub mod adj_data {
     use map_py::{MapPy, TypedList};
     use numpy::PyArray1;
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::adj_data::AdjData)]
     #[pyrepr("ssbh_data_py.adj_data")]
@@ -50,7 +50,7 @@ pub mod adj_data {
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::adj_data::AdjEntryData)]
     #[pyrepr("ssbh_data_py.adj_data")]

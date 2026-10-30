@@ -489,7 +489,7 @@ pub mod matl_data {
     #[pymodule_export]
     pub use super::MaxAnisotropy;
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::MatlData)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -533,7 +533,7 @@ pub mod matl_data {
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::matl_data::MatlEntryData)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -613,7 +613,7 @@ r#"    def __init__(
         (UvTransformParam, UvTransform)
     );
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::BlendStateParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -624,7 +624,7 @@ r#"    def __init__(
         pub data: BlendStateData,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::FloatParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -635,7 +635,7 @@ r#"    def __init__(
         pub data: f32,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::BooleanParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -646,7 +646,7 @@ r#"    def __init__(
         pub data: bool,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::Vector4Param)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -658,7 +658,7 @@ r#"    def __init__(
         pub data: TypedList<f32>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::RasterizerStateParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -669,7 +669,7 @@ r#"    def __init__(
         pub data: RasterizerStateData,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::SamplerParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -680,7 +680,7 @@ r#"    def __init__(
         pub data: SamplerData,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::TextureParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -691,7 +691,7 @@ r#"    def __init__(
         pub data: String,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::UvTransformParam)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -702,7 +702,7 @@ r#"    def __init__(
         pub data: UvTransform,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::matl_data::UvTransform)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -718,7 +718,7 @@ r#"    def __init__(
         pub translate_v: f32,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::matl_data::BlendStateData)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -736,7 +736,7 @@ r#"    def __init__(
         pub alpha_sample_to_coverage: bool,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::RasterizerStateData)]
     #[pyrepr("ssbh_data_py.matl_data")]
@@ -767,7 +767,7 @@ r#"    def __init__(
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::matl_data::SamplerData)]
     #[pyrepr("ssbh_data_py.matl_data")]

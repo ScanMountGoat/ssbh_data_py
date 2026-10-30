@@ -22,7 +22,7 @@ macro_rules! python_enum {
     ($ty_py:ident, $ty_rs:ty, $ty_err:ty, $module:literal, $( $i:ident ),+) => {
         // TODO: Change this to be a proper Python enum once supported by PyO3.
         // Try to match the interface from here: https://docs.python.org/3/library/enum.html
-        #[pyclass(module = $module)]
+        #[pyclass(module = $module, from_py_object)]
         #[derive(Debug, Clone)]
         pub struct $ty_py {
             #[pyo3(get)]

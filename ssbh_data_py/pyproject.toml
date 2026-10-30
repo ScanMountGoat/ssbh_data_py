@@ -4,3 +4,4 @@ build-backend = "maturin"
 
 [project]
 name = "ssbh_data_py"
+dynamic = ["version"]

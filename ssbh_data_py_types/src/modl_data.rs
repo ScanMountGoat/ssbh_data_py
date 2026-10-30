@@ -9,7 +9,7 @@ pub mod modl_data {
     use crate::{PyInit, PyRepr, Pyi, PyiMethods};
     use map_py::{MapPy, TypedList};
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::modl_data::ModlData)]
     #[pyrepr("ssbh_data_py.modl_data")]
@@ -69,7 +69,7 @@ pub mod modl_data {
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::modl_data::ModlEntryData)]
     #[pyrepr("ssbh_data_py.modl_data")]

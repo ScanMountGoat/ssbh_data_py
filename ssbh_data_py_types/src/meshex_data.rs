@@ -11,7 +11,7 @@ pub mod meshex_data {
     use map_py::{MapPy, TypedList};
 
     // TODO: Add static methods for constructing types.
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::meshex_data::MeshExData)]
     #[pyrepr("ssbh_data_py.meshex_data")]
@@ -66,7 +66,7 @@ pub mod meshex_data {
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::meshex_data::MeshObjectGroupData)]
     #[pyrepr("ssbh_data_py.meshex_data")]
@@ -77,7 +77,7 @@ pub mod meshex_data {
         pub entry_flags: TypedList<EntryFlags>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::meshex_data::EntryFlags)]
     #[pyrepr("ssbh_data_py.meshex_data")]
@@ -86,7 +86,7 @@ pub mod meshex_data {
         pub cast_shadow: bool,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::meshex_data::BoundingSphere)]
     #[pyrepr("ssbh_data_py.meshex_data")]

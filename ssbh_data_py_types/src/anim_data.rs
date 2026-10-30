@@ -29,7 +29,7 @@ pub mod anim_data {
     #[pymodule_export]
     pub use super::GroupType;
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::anim_data::AnimData)]
     #[pyrepr("ssbh_data_py.anim_data")]
@@ -41,7 +41,7 @@ pub mod anim_data {
         pub final_frame_index: f32,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::anim_data::GroupData)]
     #[pyrepr("ssbh_data_py.anim_data")]
@@ -53,7 +53,7 @@ pub mod anim_data {
         pub nodes: TypedList<NodeData>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::anim_data::NodeData)]
     #[pyrepr("ssbh_data_py.anim_data")]
@@ -65,7 +65,7 @@ pub mod anim_data {
         pub tracks: TypedList<TrackData>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::anim_data::TrackData)]
     #[pyrepr("ssbh_data_py.anim_data")]
@@ -92,7 +92,7 @@ pub mod anim_data {
         pub values: Py<PyList>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::anim_data::TransformFlags)]
     #[pyrepr("ssbh_data_py.anim_data")]
@@ -160,7 +160,7 @@ pub mod anim_data {
     }
 
     // TODO: Document what component counts are expected.
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::anim_data::Transform)]
     #[pyrepr("ssbh_data_py.anim_data")]
@@ -175,7 +175,7 @@ pub mod anim_data {
         pub translation: TypedList<f32>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::anim_data::UvTransform)]
     #[pyrepr("ssbh_data_py.anim_data")]

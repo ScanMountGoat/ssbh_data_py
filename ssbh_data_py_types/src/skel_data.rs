@@ -28,7 +28,7 @@ pub mod skel_data {
     #[pymodule_export]
     pub use super::BillboardType;
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::skel_data::SkelData)]
     #[pyrepr("ssbh_data_py.skel_data")]
@@ -39,7 +39,7 @@ pub mod skel_data {
         pub bones: TypedList<BoneData>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::skel_data::BoneData)]
     #[pyrepr("ssbh_data_py.skel_data")]

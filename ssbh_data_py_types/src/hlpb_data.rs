@@ -12,7 +12,7 @@ pub mod hlpb_data {
     };
     use map_py::{MapPy, TypedList};
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr)]
     #[map(ssbh_data::hlpb_data::HlpbData)]
     #[pyrepr("ssbh_data_py.hlpb_data")]
@@ -64,7 +64,7 @@ pub mod hlpb_data {
         }
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::hlpb_data::AimConstraintData)]
     #[pyrepr("ssbh_data_py.hlpb_data")]
@@ -116,7 +116,7 @@ pub mod hlpb_data {
         pub quat2: TypedList<f32>,
     }
 
-    #[pyclass(get_all, set_all)]
+    #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy, Pyi, PyRepr, PyInit)]
     #[map(ssbh_data::hlpb_data::OrientConstraintData)]
     #[pyrepr("ssbh_data_py.hlpb_data")]
